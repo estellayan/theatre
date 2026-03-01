@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>启繁沉浸空间 | 跨时空剧场提案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white overflow-x-hidden selection:bg-amber-500/30">
+
+    <!-- Floating Edit Toggle -->
+    <div class="fixed bottom-8 right-8 z-[100]">
+        <button id="edit-toggle" class="group flex items-center gap-3 bg-zinc-900 border border-white/20 hover:border-amber-500 p-4 rounded-full shadow-2xl transition-all active:scale-95">
+            <div id="edit-status-dot" class="w-3 h-3 rounded-full bg-gray-500 shadow-[0_0_10px_rgba(100,100,100,0.5)]"></div>
+            <span id="edit-text" class="text-sm font-bold tracking-widest text-gray-300 group-hover:text-white">开启编辑模式</span>
+            <i data-lucide="settings-2" class="w-5 h-5 text-gray-400 group-hover:rotate-90 transition-transform"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 flex justify-between items-center px-8 py-4 bg-black/40 backdrop-blur-md border-b border-white/10">
+        <div class="text-2xl font-serif tracking-widest gold-glow flex items-center gap-2">
+            <i data-lucide="cpu" class="text-amber-500"></i>
+            <span contenteditable="false" class="editable-node">启繁沉浸空间</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-xs tracking-[0.2em] uppercase font-light">
+            <a href="#vision" class="hover:text-amber-400 transition">项目愿景</a>
+            <a href="#dual-fields" class="hover:text-blue-400 transition">东·西双域</a>
+            <a href="#spatial" class="hover:text-amber-400 transition">空间规划</a>
+            <a href="#business" class="hover:text-blue-400 transition">商业价值</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-red-950/30 via-transparent to-blue-950/30 z-10"></div>
+        <div class="portal-rings absolute inset-0 flex items-center justify-center opacity-40">
+            <div class="ring-1"></div>
+            <div class="ring-2"></div>
+        </div>
+        <div class="relative z-20 text-center space-y-8 max-w-5xl px-4">
+            <div class="inline-block px-4 py-1 border border-amber-500/50 rounded-full text-[10px] tracking-[0.3em] text-amber-500 mb-4 bg-amber-500/5">
+                AI沉浸式剧场 · 企业级提案
+            </div>
+            <h1 class="text-5xl md:text-8xl font-serif tracking-tighter leading-tight" id="hero-title">
+                <span class="editable-node" contenteditable="false">跨时空叙事</span><br/>
+                <span class="text-amber-500 editable-node" contenteditable="false">AI 赋能剧场</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-400 tracking-widest max-w-2xl mx-auto font-light leading-relaxed editable-node" contenteditable="false" id="hero-subtitle">
+                融合“机甲修仙”与“星际穿越”的2000㎡未来沉浸场域
+            </p>
+            <div class="pt-12 flex justify-center gap-6">
+                <div class="h-[1px] w-32 bg-gradient-to-r from-transparent via-amber-600 to-transparent"></div>
+                <i data-lucide="zap" class="text-amber-500 animate-pulse w-5 h-5"></i>
+                <div class="h-[1px] w-32 bg-gradient-to-r from-transparent via-blue-600 to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Vision -->
+    <section id="vision" class="py-32 px-8 max-w-6xl mx-auto border-t border-white/5">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div class="space-y-8">
+                <h2 class="text-4xl font-serif text-amber-500 flex items-center gap-4">
+                    <span class="editable-node" contenteditable="false">项目愿景</span>
+                    <div class="h-px flex-1 bg-amber-500/20"></div>
+                </h2>
+                <div class="space-y-6 text-gray-300 text-lg leading-relaxed font-light" id="vision-content">
+                    <!-- Loaded from JS -->
+                </div>
+            </div>
+            <div class="relative aspect-square md:aspect-video bg-zinc-900 rounded-3xl overflow-hidden border border-white/10 flex items-center justify-center group shadow-2xl">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2000&auto=format&fit=crop')] opacity-40 grayscale group-hover:grayscale-0 transition-all duration-1000 scale-105 group-hover:scale-100"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <span class="relative z-10 text-xs tracking-widest text-white/40 uppercase">AI 渲染概念预览：时空重叠</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dual Fields Comparison Slider -->
+    <section id="dual-fields" class="relative py-32 bg-black border-y border-white/5">
+        <div class="text-center mb-20 px-4">
+            <h2 class="text-4xl font-serif mb-6 editable-node" contenteditable="false">东西双域：文明之锚</h2>
+            <p class="text-gray-500 tracking-[0.2em] font-light editable-node" contenteditable="false">左：赛博国潮 · 神机局 | 右：极简未来 · 寰宇星路</p>
+        </div>
+        
+        <div class="comparison-container relative w-full h-[80vh] overflow-hidden group shadow-[0_0_100px_rgba(0,0,0,1)]">
+            <!-- East Field (Bottom Layer - Cyber Oriental) -->
+            <div class="absolute inset-0 bg-[#1a0505] flex items-center justify-start px-20 east-field-bg">
+                <div class="max-w-lg space-y-8 z-0">
+                    <div class="space-y-2">
+                        <span class="text-red-500 text-xs tracking-[0.5em] uppercase font-bold">Zone East</span>
+                        <h3 class="text-6xl font-serif text-red-600 editable-node" contenteditable="false">神机局 / 灵宝阁</h3>
+                    </div>
+                    <div class="text-red-100/70 text-lg font-light leading-relaxed editable-node" contenteditable="false" id="east-desc"></div>
+                    <ul class="grid grid-cols-2 gap-4 text-sm text-red-400/80 font-mono" id="east-tags"></ul>
+                </div>
+            </div>
+            <!-- West Field (Top Layer - Minimal Future) -->
+            <div id="west-field" class="absolute inset-0 bg-[#050a1a] flex items-center justify-end px-20 overflow-hidden west-field-bg" style="clip-path: inset(0 0 0 50%);">
+                <div class="max-w-lg space-y-8 text-right">
+                    <div class="space-y-2 text-right">
+                        <span class="text-blue-500 text-xs tracking-[0.5em] uppercase font-bold">Zone West</span>
+                        <h3 class="text-6xl font-serif text-blue-500 editable-node" contenteditable="false">寰宇星路</h3>
+                    </div>
+                    <div class="text-blue-100/70 text-lg font-light leading-relaxed editable-node" contenteditable="false" id="west-desc"></div>
+                    <ul class="flex flex-wrap justify-end gap-4 text-sm text-blue-400/80 font-mono" id="west-tags"></ul>
+                </div>
+            </div>
+            <!-- Slider Handle -->
+            <div id="slider-handle" class="absolute top-0 bottom-0 w-px bg-white/50 cursor-ew-resize z-30" style="left: 50%;">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white rounded-full flex items-center justify-center text-black shadow-2xl hover:scale-110 transition-transform">
+                    <i data-lucide="code-2" class="rotate-90 w-6 h-6"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spatial Layout -->
+    <section id="spatial" class="py-32 px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-24">
+            <h2 class="text-4xl font-serif mb-6 editable-node" contenteditable="false">2000㎡ 空间生态规划</h2>
+            <div class="h-1 w-20 bg-amber-600 mx-auto"></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-12">
+            <!-- Part 1: Front Hall -->
+            <div class="group p-8 border border-white/5 rounded-[2rem] bg-zinc-950 hover:border-amber-500/30 transition-all duration-500">
+                <div class="relative h-48 mb-8 overflow-hidden rounded-2xl bg-zinc-900 border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-br from-amber-900/40 to-black p-6 flex flex-col justify-between">
+                        <span class="text-[10px] tracking-[0.2em] font-bold text-amber-500 uppercase">Concept: Origin</span>
+                        <div class="text-4xl font-serif text-white/20">500㎡</div>
+                    </div>
+                </div>
+                <h4 class="text-2xl font-serif mb-4 editable-node" contenteditable="false">时空起源：候场区</h4>
+                <p class="text-gray-500 text-sm leading-relaxed font-light editable-node" contenteditable="false">
+                    打破传统候场。包含“数字洗尘”柜台、机甲变装间及“灵能咖啡”商业区。玩家通过AI认证领取独一无二的虚拟身份秘钥，并在穿过“时光之门”后正式跨越时空。
+                </p>
+            </div>
+            <!-- Part 2: Main Theater -->
+            <div class="group p-8 border border-amber-500/20 rounded-[2rem] bg-zinc-950 shadow-[0_0_50px_rgba(212,175,55,0.05)] scale-105 z-10">
+                <div class="relative h-48 mb-8 overflow-hidden rounded-2xl bg-zinc-900 border border-amber-500/20">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-zinc-800 to-black p-6 flex flex-col justify-between">
+                        <span class="text-[10px] tracking-[0.2em] font-bold text-white uppercase">Concept: Core Theater</span>
+                        <div class="text-4xl font-serif text-white/20">1500㎡</div>
+                    </div>
+                </div>
+                <h4 class="text-2xl font-serif mb-4 text-amber-500 editable-node" contenteditable="false">沉浸场域：主体验区</h4>
+                <p class="text-gray-500 text-sm leading-relaxed font-light editable-node" contenteditable="false">
+                    东西双线并行。神机局侧重“机甲修仙”实景机关；星路侧重“星际穿越”全景声光。场景内植入AI机器人（如AI预兽/导航NPC），实现高频、轻量的实时交互。
+                </p>
+            </div>
+            <!-- Part 3: Corridor -->
+            <div class="group p-8 border border-white/5 rounded-[2rem] bg-zinc-950 hover:border-blue-500/30 transition-all duration-500">
+                <div class="relative h-48 mb-8 overflow-hidden rounded-2xl bg-zinc-900 border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-bl from-blue-900/40 to-black p-6 flex flex-col justify-between">
+                        <span class="text-[10px] tracking-[0.2em] font-bold text-blue-500 uppercase">Concept: Link</span>
+                        <div class="text-4xl font-serif text-white/20">200㎡</div>
+                    </div>
+                </div>
+                <h4 class="text-2xl font-serif mb-4 editable-node" contenteditable="false">归宿枢纽：后台与转场</h4>
+                <p class="text-gray-500 text-sm leading-relaxed font-light editable-node" contenteditable="false">
+                    高效后台运营区及玩家结局交汇点。两路玩家在此通过AI生成内容（AIGC画作/符文）进行轻量化阵营对抗，所有互动数据实时同步至线上大屏幕，打造城市科技名片。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model -->
+    <section id="business" class="py-32 bg-zinc-950/80 px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row gap-20 items-center">
+                <div class="flex-1 space-y-10">
+                    <div class="space-y-4">
+                        <h2 class="text-5xl font-serif text-blue-400 editable-node" contenteditable="false">商业模式与闭环</h2>
+                        <p class="text-gray-500 tracking-widest font-light editable-node" contenteditable="false">以“轻植入、重体验”为核心，将科技企业产品转化为剧场道具。</p>
+                    </div>
+                    <div id="business-list" class="space-y-8">
+                        <!-- Loaded from JS -->
+                    </div>
+                </div>
+                <div class="flex-1 w-full bg-black/40 p-10 rounded-[3rem] border border-white/10 shadow-3xl">
+                    <canvas id="revenueChart"></canvas>
+                    <div class="mt-8 text-center text-[10px] text-gray-500 tracking-[0.4em] uppercase font-bold">
+                        预期营收结构占比 (B2B + B2C + B2G)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 text-center">
+        <div class="flex justify-center gap-8 mb-8 text-gray-400">
+            <i data-lucide="instagram" class="w-5 h-5 hover:text-white cursor-pointer"></i>
+            <i data-lucide="twitter" class="w-5 h-5 hover:text-white cursor-pointer"></i>
+            <i data-lucide="github" class="w-5 h-5 hover:text-white cursor-pointer"></i>
+        </div>
+        <p class="text-gray-600 text-xs tracking-widest uppercase">© 2026 启繁科技 | 沉浸式AI剧场空间提案系统</p>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+    <script type="module" src="chart_logic.js"></script>
+</body>
+</html>

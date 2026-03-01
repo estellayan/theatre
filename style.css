@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+SC:wght@200;400;700&display=swap');
+
+:root {
+    --gold: #d4af37;
+    --neon-blue: #00f3ff;
+    --deep-red: #8b0000;
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #000;
+}
+
+h1, h2, h3, h4, .font-serif {
+    font-family: 'Cinzel', 'Noto Sans SC', serif;
+}
+
+.gold-glow {
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Edit Mode Visual Cues */
+.editable-node {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.editable-node.edit-active {
+    border: 1px dashed rgba(245, 158, 11, 0.5); /* Amber-500 */
+    background: rgba(245, 158, 11, 0.05);
+    padding: 2px 4px;
+    border-radius: 4px;
+    cursor: text;
+}
+
+.editable-node.edit-active:focus {
+    outline: none;
+    background: rgba(245, 158, 11, 0.1);
+    border-style: solid;
+    border-color: #f59e0b;
+}
+
+/* Hero Portal Animation */
+.portal-rings div {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+}
+
+.ring-1 {
+    width: 600px;
+    height: 600px;
+    border-color: rgba(139, 0, 0, 0.2);
+}
+
+.ring-2 {
+    width: 900px;
+    height: 900px;
+    border-color: rgba(59, 130, 246, 0.1);
+    animation-direction: reverse !important;
+    animation-duration: 40s !important;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.05); }
+    to { transform: rotate(360deg) scale(1); }
+}
+
+/* Field Backgrounds */
+.east-field-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.2) 0%, transparent 70%);
+}
+
+.west-field-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 80% 50%, rgba(30, 58, 138, 0.3) 0%, transparent 70%);
+}
+
+/* Comparison Slider Handle Animation */
+#slider-handle::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 20px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+}
+
+/* Smooth Transitions */
+section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
